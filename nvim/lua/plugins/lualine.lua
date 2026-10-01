@@ -39,15 +39,15 @@ require("lualine").setup({
     lualine_z = { "location" },
   },
 })
-vim.api.nvim_set_hl(0, "lualine_c_normal", { bg = "none" })
-vim.api.nvim_set_hl(0, "lualine_c_insert", { bg = "none" })
-vim.api.nvim_set_hl(0, "lualine_c_visual", { bg = "none" })
-vim.api.nvim_set_hl(0, "lualine_c_replace", { bg = "none" })
-vim.api.nvim_set_hl(0, "lualine_c_command", { bg = "none" })
-vim.api.nvim_set_hl(0, "lualine_c_inactive", { bg = "none" })
-vim.api.nvim_set_hl(0, "lualine_x_normal", { bg = "none" })
-vim.api.nvim_set_hl(0, "lualine_x_insert", { bg = "none" })
-vim.api.nvim_set_hl(0, "lualine_x_visual", { bg = "none" })
-vim.api.nvim_set_hl(0, "lualine_x_replace", { bg = "none" })
-vim.api.nvim_set_hl(0, "lualine_x_command", { bg = "none" })
-vim.api.nvim_set_hl(0, "lualine_x_inactive", { bg = "none" })
+
+-- transparent middle sections; re-applied after lualine rebuilds its highlights on a theme change
+local function transparent_sections()
+  for _, section in ipairs({ "c", "x" }) do
+    for _, mode in ipairs({ "normal", "insert", "visual", "replace", "command", "inactive" }) do
+      vim.api.nvim_set_hl(0, "lualine_" .. section .. "_" .. mode, { bg = "none" })
+    end
+  end
+end
+
+transparent_sections()
+vim.api.nvim_create_autocmd("ColorScheme", { callback = transparent_sections })

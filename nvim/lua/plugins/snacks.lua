@@ -95,14 +95,6 @@ vim.keymap.set("n", "<leader>fg", function()
   Snacks.picker.grep({ cwd = project_root() })
 end, { desc = "Grep" })
 
-vim.keymap.set("n", "<leader>fp", function()
-  Snacks.picker.files({ cwd = "~/projects" })
-end, { desc = "Find Files Projects" })
-
-vim.keymap.set("n", "<leader>fP", function()
-  Snacks.picker.grep({ cwd = "~/projects" })
-end, { desc = "Grep Projects" })
-
 vim.keymap.set("n", "<leader>fr", function()
   Snacks.picker.recent()
 end, { desc = "Recent Files" })
