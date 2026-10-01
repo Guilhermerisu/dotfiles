@@ -1,6 +1,5 @@
 vim.pack.add({
   { src = "https://github.com/mason-org/mason.nvim" },
-  { src = "https://github.com/mason-org/mason-lspconfig.nvim" },
   { src = "https://github.com/neovim/nvim-lspconfig" },
   { src = "https://github.com/seblyng/roslyn.nvim" },
 })
@@ -44,6 +43,24 @@ vim.lsp.config("ts_ls", {
 })
 
 --------------------------------------------------
+-- Python
+--------------------------------------------------
+
+vim.lsp.config("pyright", {
+  capabilities = capabilities,
+  settings = {
+    python = {
+      analysis = {
+        typeCheckingMode = "basic",
+        autoSearchPaths = true,
+        useLibraryCodeForTypes = true,
+        diagnosticMode = "openFilesOnly",
+      },
+    },
+  },
+})
+
+--------------------------------------------------
 -- C#
 --------------------------------------------------
 
@@ -56,6 +73,7 @@ require("roslyn").setup({})
 vim.lsp.enable({
   "lua_ls",
   "ts_ls",
+  "pyright",
 })
 
 --------------------------------------------------
