@@ -27,6 +27,20 @@ local capabilities = require("blink.cmp").get_lsp_capabilities()
 
 vim.lsp.config("lua_ls", {
   capabilities = capabilities,
+  -- inside this config, load the nvim runtime and plugins so globals like Snacks/MiniIcons resolve
+  on_init = function(client)
+    local root = client.workspace_folders and client.workspace_folders[1].name
+    if not root or vim.fn.resolve(root) ~= vim.fn.resolve(vim.fn.stdpath("config")) then
+      return
+    end
+    client.config.settings.Lua = vim.tbl_deep_extend("force", client.config.settings.Lua, {
+      runtime = { version = "LuaJIT" },
+      workspace = {
+        checkThirdParty = false,
+        library = vim.api.nvim_get_runtime_file("lua", true),
+      },
+    })
+  end,
   settings = {
     Lua = {
       diagnostics = { globals = { "vim" } },
