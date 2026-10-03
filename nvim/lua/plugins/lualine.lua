@@ -6,6 +6,8 @@ require("lualine").setup({
   options = {
     theme = "auto",
     globalstatus = true,
+    section_separators = { left = "", right = "" },
+    component_separators = "",
   },
 
   sections = {
@@ -14,7 +16,10 @@ require("lualine").setup({
     lualine_b = {
       "branch",
       "diff",
-      "diagnostics",
+      {
+        "diagnostics",
+        symbols = { error = " ", warn = " ", info = " ", hint = "󰌵 " },
+      },
     },
 
     lualine_c = {
@@ -22,6 +27,14 @@ require("lualine").setup({
     },
 
     lualine_x = {
+      {
+        function()
+          return "󰑋 @" .. vim.fn.reg_recording()
+        end,
+        cond = function()
+          return vim.fn.reg_recording() ~= ""
+        end,
+      },
       {
         "lsp_status",
         icon = "",
@@ -31,7 +44,9 @@ require("lualine").setup({
           separator = " ",
         },
         show_name = true,
+        ignore_lsp = { "copilot" },
       },
+      "filetype",
     },
 
     lualine_y = { "progress" },
@@ -51,3 +66,12 @@ end
 
 transparent_sections()
 vim.api.nvim_create_autocmd("ColorScheme", { callback = transparent_sections })
+
+-- the statusline only redraws on its own timer; show/hide the recording indicator right away
+vim.api.nvim_create_autocmd({ "RecordingEnter", "RecordingLeave" }, {
+  callback = function()
+    vim.schedule(function()
+      require("lualine").refresh()
+    end)
+  end,
+})
