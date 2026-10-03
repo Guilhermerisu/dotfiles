@@ -3,7 +3,13 @@ vim.pack.add({
 })
 
 require("snacks").setup({
-  picker = { enabled = true },
+  picker = {
+    enabled = true,
+    sources = {
+      -- no search box in the explorer; `/` still opens it when needed
+      explorer = { layout = { preset = "sidebar", hidden = { "input" } } },
+    },
+  },
   bigfile = { enabled = true },
   explorer = { enabled = true },
   quickfile = { enabled = true },
