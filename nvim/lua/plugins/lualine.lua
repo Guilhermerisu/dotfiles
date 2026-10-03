@@ -2,11 +2,28 @@ vim.pack.add({
   { src = "https://github.com/nvim-lualine/lualine.nvim" },
 })
 
-require("lualine").setup({
+-- the colorscheme's lualine colours with every background removed; the mode/location
+-- blocks keep their per-mode colour as text colour instead
+local function transparent_theme()
+  package.loaded["lualine.themes.auto"] = nil
+  local theme = vim.deepcopy(require("lualine.themes.auto"))
+  for _, mode in pairs(theme) do
+    for section, color in pairs(mode) do
+      mode[section] = {
+        fg = section == "a" and color.bg or color.fg,
+        bg = "none",
+        gui = section == "a" and "bold" or nil,
+      }
+    end
+  end
+  return theme
+end
+
+local opts = {
   options = {
-    theme = "auto",
+    theme = transparent_theme(),
     globalstatus = true,
-    section_separators = { left = "", right = "" },
+    section_separators = "",
     component_separators = "",
   },
 
@@ -53,19 +70,17 @@ require("lualine").setup({
 
     lualine_z = { "location" },
   },
+}
+
+require("lualine").setup(opts)
+
+-- rebuild the theme when the colorscheme changes
+vim.api.nvim_create_autocmd("ColorScheme", {
+  callback = function()
+    opts.options.theme = transparent_theme()
+    require("lualine").setup(opts)
+  end,
 })
-
--- transparent middle sections; re-applied after lualine rebuilds its highlights on a theme change
-local function transparent_sections()
-  for _, section in ipairs({ "c", "x" }) do
-    for _, mode in ipairs({ "normal", "insert", "visual", "replace", "command", "inactive" }) do
-      vim.api.nvim_set_hl(0, "lualine_" .. section .. "_" .. mode, { bg = "none" })
-    end
-  end
-end
-
-transparent_sections()
-vim.api.nvim_create_autocmd("ColorScheme", { callback = transparent_sections })
 
 -- the statusline only redraws on its own timer; show/hide the recording indicator right away
 vim.api.nvim_create_autocmd({ "RecordingEnter", "RecordingLeave" }, {
