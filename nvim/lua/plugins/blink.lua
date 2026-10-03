@@ -8,6 +8,17 @@ vim.pack.add({
 require("blink.cmp").setup({
   keymap = {
     preset = "default",
+    ["<Tab>"] = {
+      function()
+        local suggestion = require("copilot.suggestion")
+        if suggestion.is_visible() then
+          suggestion.accept()
+          return true
+        end
+      end,
+      "snippet_forward",
+      "fallback",
+    },
   },
 
   completion = {

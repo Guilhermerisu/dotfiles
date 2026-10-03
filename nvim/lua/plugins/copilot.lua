@@ -7,7 +7,8 @@ require("copilot").setup({
     enabled = true,
     auto_trigger = true,
     keymap = {
-      accept = "<Tab>",
+      -- <Tab> is handled in blink.lua so it can fall back to snippet jumps
+      accept = false,
     },
   },
   panel = { enabled = false },

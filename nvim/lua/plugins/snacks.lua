@@ -71,16 +71,7 @@ require("snacks").setup({
 })
 
 local function project_root()
-  local file = vim.api.nvim_buf_get_name(0)
-  local dir = vim.fn.fnamemodify(file, ":h")
-
-  local git = vim.fn.systemlist("git -C " .. dir .. " rev-parse --show-toplevel")[1]
-
-  if git and git ~= "" then
-    return git
-  end
-
-  return dir
+  return vim.fs.root(0, ".git") or vim.fn.expand("%:p:h")
 end
 
 vim.keymap.set("n", "<leader>fe", function()

@@ -10,6 +10,7 @@ require("nvim-treesitter").install({
   "javascript",
   "c_sharp",
   "python",
+  "sql",
   "json",
   "html",
   "css",

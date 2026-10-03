@@ -52,7 +52,15 @@ vim.lsp.config("lua_ls", {
 -- Typescript / Javascript
 --------------------------------------------------
 
-vim.lsp.config("ts_ls", {
+vim.lsp.config("vtsls", {
+  capabilities = capabilities,
+})
+
+vim.lsp.config("eslint", {
+  capabilities = capabilities,
+})
+
+vim.lsp.config("tailwindcss", {
   capabilities = capabilities,
 })
 
@@ -86,7 +94,9 @@ require("roslyn").setup({})
 
 vim.lsp.enable({
   "lua_ls",
-  "ts_ls",
+  "vtsls",
+  "eslint",
+  "tailwindcss",
   "pyright",
 })
 
