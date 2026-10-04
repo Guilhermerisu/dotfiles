@@ -103,3 +103,28 @@ end, { desc = "Find Config File" })
 vim.keymap.set({ "n", "x" }, "<leader>fw", function()
   Snacks.picker.grep_word()
 end, { desc = "Grep Word / Selection" })
+
+-- :q on the last file window quits nvim, instead of leaving the explorer (and other
+-- helper windows like help, quickfix, undotree or Trouble) behind
+vim.api.nvim_create_autocmd("QuitPre", {
+  callback = function()
+    local current = vim.api.nvim_get_current_win()
+    local helpers = {}
+    for _, win in ipairs(vim.api.nvim_list_wins()) do
+      local buftype = vim.bo[vim.api.nvim_win_get_buf(win)].buftype
+      local float = vim.api.nvim_win_get_config(win).relative ~= ""
+      if win ~= current and not float and (buftype == "" or buftype == "terminal") then
+        return
+      end
+      if win ~= current and buftype ~= "terminal" then
+        helpers[#helpers + 1] = win
+      end
+    end
+    for _, picker in ipairs(Snacks.picker.get()) do
+      picker:close()
+    end
+    for _, win in ipairs(helpers) do
+      pcall(vim.api.nvim_win_close, win, true)
+    end
+  end,
+})
