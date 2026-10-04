@@ -8,7 +8,9 @@ vim.pack.add({
 require("blink.cmp").setup({
   keymap = {
     preset = "default",
+    -- completion menu open: accept the item; otherwise Copilot, then snippet jump, then a real <Tab>
     ["<Tab>"] = {
+      "select_and_accept",
       function()
         local suggestion = require("copilot.suggestion")
         if suggestion.is_visible() then
