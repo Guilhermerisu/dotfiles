@@ -1,20 +1,55 @@
 vim.pack.add({
   { src = "https://github.com/echasnovski/mini.icons" },
-  { src = "https://github.com/folke/tokyonight.nvim" },
+  { src = "https://github.com/bjarneo/aether.nvim", name = "aether", version = "v3" },
 })
 
-require("tokyonight").setup({
-  style = "night",
+-- Omarchy's Ariadne palette (from ~/.local/state/omarchy/current/theme/neovim.lua)
+require("aether").setup({
   transparent = true,
-  terminal_colors = true,
   styles = {
     sidebars = "transparent",
     floats = "transparent",
+  },
+  colors = {
+    bg = "#040e0e",
+    dark_bg = "#030a0a",
+    darker_bg = "#020707",
+    lighter_bg = "#0d1f1f",
+
+    fg = "#d6e6e3",
+    dark_fg = "#6f8a87",
+    light_fg = "#bcd0cd",
+    bright_fg = "#eef8f6",
+    muted = "#3c5654",
+
+    red = "#ff604b",
+    yellow = "#f4cd5a",
+    orange = "#f59a5b",
+    green = "#7bd8a6",
+    cyan = "#61c8d5",
+    blue = "#61c8d5",
+    magenta = "#e69baa",
+    brown = "#8a6a5a",
+
+    bright_red = "#ff8070",
+    bright_yellow = "#ffdf85",
+    bright_green = "#9ce8bf",
+    bright_cyan = "#40cfaf",
+    bright_blue = "#8adbe5",
+    bright_magenta = "#f2b5c1",
+
+    accent = "#40cfaf",
+    cursor = "#eef8f6",
+    foreground = "#d6e6e3",
+    background = "#040e0e",
+    selection = "#16302f",
+    selection_foreground = "#eef8f6",
+    selection_background = "#16302f",
   },
 })
 require("mini.icons").setup()
 MiniIcons.mock_nvim_web_devicons()
 
-vim.cmd.colorscheme("tokyonight-night")
+vim.cmd.colorscheme("aether")
 
 vim.api.nvim_set_hl(0, "StatusLine", { bg = "none" })
