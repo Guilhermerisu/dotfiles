@@ -10,6 +10,13 @@ require("aether").setup({
     sidebars = "transparent",
     floats = "transparent",
   },
+  -- see-through popup menus (completion, :cmdline) with a border instead of a filled box
+  on_highlights = function(hl)
+    hl.Pmenu = { fg = hl.Pmenu.fg, bg = "NONE" }
+    hl.PmenuSbar = { bg = "NONE" }
+    hl.BlinkCmpMenu = { link = "Pmenu" }
+    hl.BlinkCmpMenuBorder = { link = "FloatBorder" }
+  end,
   colors = {
     bg = "#040e0e",
     dark_bg = "#030a0a",
