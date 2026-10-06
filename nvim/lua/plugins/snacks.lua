@@ -7,7 +7,18 @@ require("snacks").setup({
     enabled = true,
     sources = {
       -- no search box in the explorer; `/` still opens it when needed
-      explorer = { layout = { preset = "sidebar", hidden = { "input" } } },
+      explorer = {
+        layout = {
+          preset = "sidebar",
+          hidden = { "input" },
+        },
+        -- no separator line between the explorer and the code (it belongs to the explorer's window)
+        on_show = function(picker)
+          local root = picker.layout.root
+          root.opts.wo.fillchars = (root.opts.wo.fillchars or "") .. ",vert: "
+          vim.wo[root.win].fillchars = root.opts.wo.fillchars
+        end,
+      },
     },
   },
   bigfile = { enabled = true },

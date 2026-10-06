@@ -54,6 +54,16 @@ vim.lsp.config("lua_ls", {
 
 vim.lsp.config("vtsls", {
   capabilities = capabilities,
+  settings = {
+    typescript = {
+      inlayHints = {
+        parameterNames = { enabled = "literals" },
+        variableTypes = { enabled = false },
+        functionLikeReturnTypes = { enabled = true },
+        enumMemberValues = { enabled = true },
+      },
+    },
+  },
 })
 
 vim.lsp.config("eslint", {
@@ -86,6 +96,19 @@ vim.lsp.config("pyright", {
 -- C#
 --------------------------------------------------
 
+vim.lsp.config("roslyn", {
+  settings = {
+    ["csharp|inlay_hints"] = {
+      csharp_enable_inlay_hints_for_implicit_object_creation = true,
+      csharp_enable_inlay_hints_for_implicit_variable_types = true,
+      csharp_enable_inlay_hints_for_lambda_parameter_types = true,
+      dotnet_enable_inlay_hints_for_parameters = true,
+      dotnet_suppress_inlay_hints_for_parameters_that_match_argument_name = true,
+      dotnet_suppress_inlay_hints_for_parameters_that_match_method_intent = true,
+    },
+  },
+})
+
 require("roslyn").setup({})
 
 --------------------------------------------------
@@ -104,12 +127,22 @@ vim.lsp.enable({
 -- keymaps
 --------------------------------------------------
 
+-- Neovim already maps K (hover), grr (references), grn (rename), gra (code action),
+-- gri (implementation), grt (type definition) and gO (symbols); only gd is added here
 vim.api.nvim_create_autocmd("LspAttach", {
   callback = function(event)
-    vim.keymap.set("n", "<leader>xd", vim.lsp.buf.definition, { buffer = event.buf, desc = "LSP Definition" })
-    vim.keymap.set("n", "<leader>xr", vim.lsp.buf.references, { buffer = event.buf, desc = "LSP References" })
-    vim.keymap.set("n", "<leader>xk", vim.lsp.buf.hover, { buffer = event.buf, desc = "LSP Hover Docs" })
-    vim.keymap.set("n", "<leader>xn", vim.lsp.buf.rename, { buffer = event.buf, desc = "LSP Rename Symbol" })
-    vim.keymap.set("n", "<leader>xa", vim.lsp.buf.code_action, { buffer = event.buf, desc = "LSP Code Action" })
+    vim.keymap.set("n", "gd", vim.lsp.buf.definition, { buffer = event.buf, desc = "Go to definition" })
+
+    local client = vim.lsp.get_client_by_id(event.data.client_id)
+    if client and client:supports_method("textDocument/inlayHint") then
+      vim.lsp.inlay_hint.enable(true, { bufnr = event.buf })
+    end
   end,
 })
+
+vim.keymap.set("n", "<leader>th", function()
+  vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = 0 }), { bufnr = 0 })
+end, { desc = "Inlay hints" })
+
+-- colour codes (Tailwind classes, hex strings) get a small swatch instead of a filled background
+vim.lsp.document_color.enable(true, nil, { style = "virtual" })
