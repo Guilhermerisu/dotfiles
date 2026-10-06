@@ -16,6 +16,9 @@ require("aether").setup({
     hl.PmenuSbar = { bg = "NONE" }
     hl.BlinkCmpMenu = { link = "Pmenu" }
     hl.BlinkCmpMenuBorder = { link = "FloatBorder" }
+    -- which-key: no filled frame, no underlined icons
+    hl.WhichKeyBorder = { link = "FloatBorder" }
+    hl.WhichKeyIcon = { fg = hl.WhichKey.fg }
   end,
   colors = {
     bg = "#040e0e",

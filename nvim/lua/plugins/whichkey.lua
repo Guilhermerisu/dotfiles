@@ -10,8 +10,8 @@ wk.setup({
 })
 
 wk.add({
-  { "<leader>f", group = "find", icon = "📁" },
-  { "<leader>g", group = "git", icon = { icon = "", color = "red" } },
-  { "<leader>u", group = "Undo", icon = "🌱" },
-  { "<leader>x", group = "Problems", icon = "⚒️" },
+  { "<leader>f", group = "find", icon = { icon = "󰍉", color = "azure" } },
+  { "<leader>g", group = "git", icon = { icon = "", color = "red" } },
+  { "<leader>u", desc = "Undotree", icon = { icon = "󰕌", color = "green" } },
+  { "<leader>x", group = "Problems", icon = { icon = "", color = "orange" } },
 })
