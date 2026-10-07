@@ -19,6 +19,13 @@ require("aether").setup({
     -- which-key: no filled frame, no underlined icons
     hl.WhichKeyBorder = { link = "FloatBorder" }
     hl.WhichKeyIcon = { fg = hl.WhichKey.fg }
+    -- render-markdown: underlined headings, teal code-block border
+    for level = 1, 6 do
+      local group = "@markup.heading." .. level .. ".markdown"
+      hl[group] =
+        vim.tbl_extend("force", hl[group] or hl["@markup.heading." .. level] or {}, { bold = true, underline = true })
+    end
+    hl.RenderMarkdownCodeBorder = { bg = "#4ea3ad" }
   end,
   colors = {
     bg = "#040e0e",
