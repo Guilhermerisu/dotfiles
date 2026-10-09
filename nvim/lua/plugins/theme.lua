@@ -19,6 +19,8 @@ require("aether").setup({
     -- which-key: no filled frame, no underlined icons
     hl.WhichKeyBorder = { link = "FloatBorder" }
     hl.WhichKeyIcon = { fg = hl.WhichKey.fg }
+    -- inlay hints as dim text, no box
+    hl.LspInlayHint = { fg = "#3c5654", italic = true }
     -- render-markdown: bold headings, readable quotes, inline code as plain teal text, teal code-block border
     for level = 1, 6 do
       local group = "@markup.heading." .. level .. ".markdown"
