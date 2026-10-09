@@ -1,5 +1,5 @@
 vim.pack.add({
-  { src = "https://github.com/echasnovski/mini.icons" },
+  { src = "https://github.com/nvim-tree/nvim-web-devicons" },
   { src = "https://github.com/bjarneo/aether.nvim", name = "aether", version = "v3" },
 })
 
@@ -22,6 +22,9 @@ require("aether").setup({
     -- comments in the theme's dark_foreground instead of the muted colour, readable over the wallpaper
     hl.Comment = { fg = "#6f8a87", italic = true }
     hl["@comment"] = { link = "Comment" }
+    -- explorer folders: grey icons (snacks colours them with Directory), names in normal text colour
+    hl.Directory = { fg = "#6f8a87" }
+    hl.SnacksPickerDirectory = { fg = "#d6e6e3" }
     -- inlay hints as dim text, no box
     hl.LspInlayHint = { fg = "#3c5654", italic = true }
     -- render-markdown: bold headings, readable quotes, inline code as plain teal text, teal code-block border
@@ -71,8 +74,20 @@ require("aether").setup({
     selection_background = "#16302f",
   },
 })
-require("mini.icons").setup()
-MiniIcons.mock_nvim_web_devicons()
+-- per-file brand icons (eslint, package.json, tsconfig, vite...) for the explorer, lualine, trouble
+require("nvim-web-devicons").setup()
+-- devicons only knows next.config.js/.ts; the frontend uses .mjs
+require("nvim-web-devicons").set_icon({
+  ["next.config.mjs"] = require("nvim-web-devicons").get_icons_by_filename()["next.config.js"],
+})
+
+-- snacks asks for icons by full path, but devicons only recognises special files
+-- (package.json, tsconfig.json, .gitignore...) by their bare name
+local devicons = require("nvim-web-devicons")
+local get_icon = devicons.get_icon
+devicons.get_icon = function(name, ext, opts)
+  return get_icon(name and vim.fs.basename(name), ext, opts)
+end
 
 vim.cmd.colorscheme("aether")
 
