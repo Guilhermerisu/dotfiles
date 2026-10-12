@@ -22,9 +22,8 @@ require("aether").setup({
     -- comments in the theme's dark_foreground instead of the muted colour, readable over the wallpaper
     hl.Comment = { fg = "#6f8a87", italic = true }
     hl["@comment"] = { link = "Comment" }
-    -- explorer folders: grey icons (snacks colours them with Directory), names in normal text colour
-    hl.Directory = { fg = "#6f8a87" }
-    hl.SnacksPickerDirectory = { fg = "#d6e6e3" }
+    -- explorer: folders keep the theme colour, file names a softer grey
+    hl.SnacksPickerFile = { fg = "#9fb2af" }
     -- inlay hints as dim text, no box
     hl.LspInlayHint = { fg = "#3c5654", italic = true }
     -- render-markdown: bold headings, readable quotes, inline code as plain teal text, teal code-block border
