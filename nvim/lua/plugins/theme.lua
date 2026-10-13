@@ -25,9 +25,6 @@ require("aether").setup({
     -- explorer: folder icons keep the theme colour (Directory), all names a softer grey
     hl.SnacksPickerFile = { fg = "#9fb2af" }
     hl.SnacksPickerDirectory = { fg = "#9fb2af" }
-    -- the explorer marks the open file with CursorLine while focus is in the editor (snacks
-    -- switches to SnacksPickerListCursorLine while you move inside it): no background, white name
-    hl.CursorLine = { fg = "#ffffff", bold = true }
     -- inlay hints as dim text, no box
     hl.LspInlayHint = { fg = "#3c5654", italic = true }
     -- render-markdown: bold headings, readable quotes, inline code as plain teal text, teal code-block border
