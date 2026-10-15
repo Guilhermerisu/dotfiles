@@ -11,13 +11,19 @@ require("snacks").setup({
         layout = {
           preset = "sidebar",
           hidden = { "input" },
-          layout = { width = 50 },
+          layout = { width = 50, position = "right" },
         },
-        -- no separator line between the explorer and the code (it belongs to the explorer's window)
+        -- no separator line between the explorer (on the right) and the code: a vertical separator
+        -- belongs to the window on its left, so hide it on the code window next to the explorer
         on_show = function(picker)
-          local root = picker.layout.root
-          root.opts.wo.fillchars = (root.opts.wo.fillchars or "") .. ",vert: "
-          vim.wo[root.win].fillchars = root.opts.wo.fillchars
+          local root = picker.layout.root.win
+          local left = vim.api.nvim_win_call(root, function()
+            return vim.fn.win_getid(vim.fn.winnr("h"))
+          end)
+          if left ~= 0 and left ~= root then
+            local fillchars = vim.wo[left].fillchars ~= "" and vim.wo[left].fillchars or vim.o.fillchars
+            vim.wo[left].fillchars = (fillchars == "" and "" or fillchars .. ",") .. "vert: "
+          end
         end,
       },
     },
