@@ -11,6 +11,7 @@ require("snacks").setup({
         layout = {
           preset = "sidebar",
           hidden = { "input" },
+          layout = { width = 50 },
         },
         -- no separator line between the explorer and the code (it belongs to the explorer's window)
         on_show = function(picker)
