@@ -5,6 +5,8 @@ vim.pack.add({
 require("snacks").setup({
   picker = {
     enabled = true,
+    -- plain vertical guides in tree views, without the ├╴ / └╴ branches into each item
+    icons = { tree = { vertical = "│ ", middle = "│ ", last = "│ " } },
     sources = {
       -- no search box in the explorer; `/` still opens it when needed
       explorer = {
