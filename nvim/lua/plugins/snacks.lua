@@ -11,7 +11,7 @@ require("snacks").setup({
         layout = {
           preset = "sidebar",
           hidden = { "input" },
-          layout = { width = 50, position = "right" },
+          layout = { width = 60, position = "right" },
         },
         -- no separator line between the explorer (on the right) and the code: a vertical separator
         -- belongs to the window on its left, so hide it on the code window next to the explorer
