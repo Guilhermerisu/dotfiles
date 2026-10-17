@@ -8,19 +8,8 @@
 --   omarchy_default_bindings = false
 -- To disable all preinstalled app/webapp bindings, set:
 --   omarchy_preinstalled_bindings = false
-hl.unbind("SUPER + SPACE")
-hl.unbind("SUPER + ALT + SPACE")
-hl.unbind("SUPER + SHIFT + G")
-hl.unbind("SUPER + CTRL + V")
-hl.unbind("SUPER + SHIFT + C")
 
-o.bind("SUPER + SHIFT + C", "Clipboard", "omarchy-shell shell toggle omarchy.clipboard")
-o.bind("SUPER + SPACE", "App launcher", "omarchy-menu toggle apps")
-o.bind("SUPER + ALT + SPACE", "Omarchy menu", "omarchy-menu toggle root")
-o.bind("SUPER + E", "File manager", "uwsm-app -- nautilus --new-window")
-o.bind("SUPER + SHIFT + G", "Claude", 'omarchy-launch-webapp "https://claude.ai/new"')
-o.bind("SUPER + SHIFT + T", "Todoist", 'omarchy-launch-webapp "https://app.todoist.com/app/today"')
-o.bind("SUPER + F9", nil, "hyprctl hyprsunset temperature 3000")
+o.bind("SUPER + E", "File manager", "setsid uwsm-app -- nautilus-macos --new-window")
 
 -- Change an existing binding by unbinding it first, then binding the key again.
 -- This example changes SUPER+SPACE from the launcher to the Omarchy root menu.
@@ -29,3 +18,13 @@ o.bind("SUPER + F9", nil, "hyprctl hyprsunset temperature 3000")
 
 -- Disable a default binding without replacing it.
 -- hl.unbind("SUPER + SHIFT + B")
+
+-- Claude Desktop profiles (replaces Universal copy and Calendar)
+hl.unbind("SUPER + C")
+o.bind("SUPER + C", "Claude", "claude-profile-focus")
+hl.unbind("SUPER + SHIFT + C")
+o.bind("SUPER + SHIFT + C", "Claude (work)", "claude-profile-focus work")
+
+-- SUPER+O: float the focused window with a margin around it, or tile it back (was: pop out, float & pin)
+hl.unbind("SUPER + O")
+o.bind("SUPER + O", "Toggle floating with gaps", "hypr-float-gapped")

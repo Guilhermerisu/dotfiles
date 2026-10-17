@@ -7,7 +7,7 @@ hl.config({ xwayland = { force_zero_scaling = true } })
 -- Toolkit-specific scale.
 hl.env("GDK_SCALE", "1")
 
-hl.monitor({ output = "DP-1", mode = "2560x1440@360", position = "0x0", scale = 1 })
+hl.monitor({ output = "DP-1", mode = "2560x1440@359.98", position = "0x560", scale = 1, bitdepth = 10 })
 hl.monitor({ output = "DP-2", mode = "3840x2160@60", position = "-1440x0", scale = 1.5, transform = 1 })
 
 hl.workspace_rule({ workspace = "10", monitor = "DP-2", default = true, persistent = true })
