@@ -38,7 +38,7 @@ require("snacks").setup({
   notifier = { enabled = true },
   scroll = { enabled = true },
   statuscolumn = { enabled = true },
-  words = { enabled = true },
+  words = { enabled = false },
   indent = { enabled = true },
   lazygit = { enabled = true },
   dashboard = {
