@@ -18,4 +18,8 @@ tmux set -g @tab_fg "$(color dark_foreground '#8e8e93')"
 tmux set -g @tab_index "$(color muted '#636366')"
 tmux set -g @tab_divider "$(color muted '#48484a')"
 
+# pane borders: transparent, divider colour, the active pane's border in the accent
+tmux set -g pane-border-style "fg=$(color muted '#48484a'),bg=default"
+tmux set -g pane-active-border-style "fg=$(color accent '#98989d'),bg=default"
+
 tmux refresh-client -S 2>/dev/null || true
