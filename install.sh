@@ -90,7 +90,9 @@ for dotfiles_item in \
   arch/hypr/autostart.lua arch/hypr/bindings.lua \
   arch/hypr/hyprsunset.conf arch/hypr/input.lua \
   arch/hypr/looknfeel.lua arch/hypr/monitors.lua \
-  arch/omarchy/shell.json easyeffects/Fifine.json; do
+  arch/omarchy/shell.json easyeffects/Fifine.json \
+  ghostty/config ghostty/overrides.conf bin/hypr-float-gapped \
+  tmux/omarchy-tabs.sh tmux/flash-tabs.sh; do
   require_source "$dotfiles_item"
 done
 
@@ -98,6 +100,9 @@ link_path .bashrc .bashrc
 link_path starship.toml .config/starship.toml
 link_path nvim .config/nvim
 link_path tmux/tmux.conf .config/tmux/tmux.conf
+link_path ghostty/config .config/ghostty/config
+link_path ghostty/overrides.conf .config/ghostty/overrides.conf
+link_path bin/hypr-float-gapped .local/bin/hypr-float-gapped
 
 # Keep the Hypr directory real so Omarchy can update its stock files.
 dotfiles_hypr_dir="$dotfiles_home_dir/.config/hypr"
@@ -117,6 +122,8 @@ for dotfiles_override in autostart.lua bindings.lua hyprsunset.conf input.lua lo
 done
 
 link_path arch/omarchy/shell.json .config/omarchy/shell.json
+# Recolour the tmux tabs whenever the Omarchy theme changes.
+link_path tmux/omarchy-tabs.sh .config/omarchy/hooks/theme-set.d/tmux-tabs
 
 # This is a saved preset, not a live symlink. Do not overwrite later microphone edits.
 copy_if_absent "$dotfiles_repo_dir/easyeffects/Fifine.json" "$dotfiles_home_dir/.local/share/easyeffects/input/Fifine.json"

@@ -1,0 +1,31 @@
+#!/bin/bash
+# Toggle the focused window between tiled and floating with a margin around it
+# (bound to SUPER+O in ~/.config/hypr/bindings.lua). Margins are in logical pixels.
+SIDE=24
+TOP=56
+BOTTOM=24
+
+active=$(hyprctl activewindow -j)
+addr=$(jq -r '.address' <<<"$active")
+[[ -z $addr || $addr == null ]] && exit 0
+window="address:$addr"
+
+if [[ $(jq '.floating' <<<"$active") == true ]]; then
+  # floating (ours or not): back to tiled
+  hyprctl dispatch "hl.dsp.window.float({ window = \"$window\", action = \"toggle\" })" >/dev/null
+  hyprctl dispatch "hl.dsp.window.tag({ window = \"$window\", tag = \"-gapped\" })" >/dev/null
+  exit 0
+fi
+
+read -r mx my mw mh rl rt rr rb < <(hyprctl monitors -j | jq -r '.[] | select(.focused) |
+  "\(.x) \(.y) \((.width / .scale) | floor) \((.height / .scale) | floor) \(.reserved[0]) \(.reserved[1]) \(.reserved[2]) \(.reserved[3])"')
+
+x=$((mx + rl + SIDE))
+y=$((my + rt + TOP))
+w=$((mw - rl - rr - 2 * SIDE))
+h=$((mh - rt - rb - TOP - BOTTOM))
+
+hyprctl dispatch "hl.dsp.window.float({ window = \"$window\", action = \"toggle\" })" >/dev/null
+hyprctl dispatch "hl.dsp.window.resize({ window = \"$window\", x = $w, y = $h })" >/dev/null
+hyprctl dispatch "hl.dsp.window.move({ window = \"$window\", x = $x, y = $y })" >/dev/null
+hyprctl dispatch "hl.dsp.window.tag({ window = \"$window\", tag = \"+gapped\" })" >/dev/null
