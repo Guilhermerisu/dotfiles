@@ -92,7 +92,8 @@ for dotfiles_item in \
   arch/hypr/looknfeel.lua arch/hypr/monitors.lua \
   arch/omarchy/shell.json easyeffects/Fifine.json \
   ghostty/config ghostty/overrides.conf bin/hypr-float-gapped \
-  tmux/omarchy-tabs.sh tmux/flash-tabs.sh; do
+  tmux/omarchy-tabs.sh tmux/flash-tabs.sh \
+  arch/omarchy/hooks/starship-palette arch/omarchy/hooks/starship-palette.py; do
   require_source "$dotfiles_item"
 done
 
@@ -124,6 +125,8 @@ done
 link_path arch/omarchy/shell.json .config/omarchy/shell.json
 # Recolour the tmux tabs whenever the Omarchy theme changes.
 link_path tmux/omarchy-tabs.sh .config/omarchy/hooks/theme-set.d/tmux-tabs
+# Recolour starship.toml whenever the Omarchy theme changes.
+link_path arch/omarchy/hooks/starship-palette .config/omarchy/hooks/theme-set.d/starship-palette
 
 # This is a saved preset, not a live symlink. Do not overwrite later microphone edits.
 copy_if_absent "$dotfiles_repo_dir/easyeffects/Fifine.json" "$dotfiles_home_dir/.local/share/easyeffects/input/Fifine.json"

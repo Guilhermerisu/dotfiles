@@ -1,0 +1,3 @@
+#!/bin/bash
+# Omarchy theme-set hook: recolour starship.toml for the new theme (script lives next to this file)
+exec python3 "$(dirname -- "$(readlink -f -- "$0")")/starship-palette.py" "$@"
