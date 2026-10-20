@@ -40,7 +40,7 @@ require("snacks").setup({
   statuscolumn = { enabled = true },
   words = { enabled = false },
   indent = { enabled = true },
-  lazygit = { enabled = true },
+  lazygit = { enabled = true, win = { width = 0, height = 0, border = "none" } },
   dashboard = {
     enabled = true,
     sections = {
