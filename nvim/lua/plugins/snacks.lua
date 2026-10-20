@@ -43,8 +43,10 @@ require("snacks").setup({
   lazygit = { enabled = true, win = { width = 0, height = 0, border = "none" } },
   dashboard = {
     enabled = true,
+    -- fastfetch instead of the ASCII header (92 columns wide, 28 lines); ttl = 0 runs it fresh each time
+    width = 92,
     sections = {
-      { section = "header" },
+      { section = "terminal", cmd = "fastfetch", height = 28, ttl = 0, padding = 1 },
       { section = "keys", gap = 1 },
     },
     preset = {
