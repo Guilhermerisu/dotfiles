@@ -47,7 +47,6 @@ require("snacks").setup({
     width = 92,
     sections = {
       { section = "terminal", cmd = "fastfetch", height = 28, ttl = 0, padding = 1 },
-      { section = "keys", gap = 1 },
     },
     preset = {
       header = [[
