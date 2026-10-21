@@ -43,13 +43,13 @@ require("snacks").setup({
   lazygit = { enabled = true, win = { width = 0, height = 0, border = "none" } },
   dashboard = {
     enabled = true,
-    -- fastfetch with my own logo (fastfetch-logo.txt, dashboard only); its output is 155 columns
+    -- fastfetch with my own logo (fastfetch-logo.txt, dashboard only) in the theme teal; its output is 155 columns
     -- by 50 lines; ttl = 0 runs it fresh each time
     width = 155,
     sections = {
       {
         section = "terminal",
-        cmd = "fastfetch --logo " .. vim.fn.stdpath("config") .. "/fastfetch-logo.txt",
+        cmd = "fastfetch --logo " .. vim.fn.stdpath("config") .. "/fastfetch-logo.txt --logo-color-1 '#40cfaf'",
         height = 50,
         ttl = 0,
         padding = 1,
