@@ -25,6 +25,16 @@ require("aether").setup({
     -- explorer: folder icons keep the theme colour (Directory), all names a softer grey
     hl.SnacksPickerFile = { fg = "#9fb2af" }
     hl.SnacksPickerDirectory = { fg = "#9fb2af" }
+    -- explorer git status (file name and letter), VS Code-like: modified yellow, new/untracked green,
+    -- deleted red, staged teal, conflicts bright red; ignored files stay dim
+    hl.SnacksPickerGitStatusModified = { fg = "#f4cd5a" }
+    hl.SnacksPickerGitStatusAdded = { fg = "#7bd8a6" }
+    hl.SnacksPickerGitStatusUntracked = { fg = "#7bd8a6" }
+    hl.SnacksPickerGitStatusDeleted = { fg = "#ff604b" }
+    hl.SnacksPickerGitStatusRenamed = { fg = "#61c8d5" }
+    hl.SnacksPickerGitStatusStaged = { fg = "#40cfaf" }
+    hl.SnacksPickerGitStatusUnmerged = { fg = "#ff8070", bold = true }
+    hl.SnacksPickerGitStatusIgnored = { fg = "#3c5654" }
     -- open-file row in the explorer (CursorLine) in the theme's teal selection colour instead of grey
     hl.CursorLine = { bg = "#16302f" }
     -- inlay hints as dim text, no box
