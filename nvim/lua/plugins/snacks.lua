@@ -2,6 +2,10 @@ vim.pack.add({
   { src = "https://github.com/folke/snacks.nvim" },
 })
 
+local DASHBOARD_IMAGE = vim.fn.expand("~/.local/share/nvim/dashboard.webp")
+local DASHBOARD_IMAGE_ROWS = 34
+local DASHBOARD_IMAGE_MARK = "\226\160\128" -- U+2800 braille blank (LuaJIT has no \u escapes)
+
 require("snacks").setup({
   picker = {
     enabled = true,
@@ -43,17 +47,21 @@ require("snacks").setup({
   lazygit = { enabled = true, win = { width = 0, height = 0, border = "none" } },
   dashboard = {
     enabled = true,
-    -- fastfetch with my own logo (fastfetch-logo.txt, dashboard only) in the theme teal; its output is 155 columns
-    -- by 50 lines; ttl = 0 runs it fresh each time
-    width = 155,
+    -- a real image (kitty graphics, drawn by Snacks.image below) on the left, fastfetch's info
+    -- boxes (no logo) on the right; the image lives outside the repo
+    width = 72,
+    pane_gap = 4,
     sections = {
       {
-        section = "terminal",
-        cmd = "fastfetch --logo " .. vim.fn.stdpath("config") .. "/fastfetch-logo.txt --logo-color-1 '#40cfaf'",
-        height = 50,
-        ttl = 0,
-        padding = 1,
+        pane = 1,
+        -- blank block the image is placed over; the braille blank marks its top-left corner
+        text = { { DASHBOARD_IMAGE_MARK } },
+        padding = DASHBOARD_IMAGE_ROWS - 1,
+        enabled = function()
+          return vim.uv.fs_stat(DASHBOARD_IMAGE) ~= nil
+        end,
       },
+      { pane = 2, section = "terminal", cmd = "fastfetch --logo none", height = 28, ttl = 0, padding = 1 },
     },
     preset = {
       header = [[
@@ -153,6 +161,29 @@ vim.api.nvim_create_autocmd("QuitPre", {
     end
     for _, win in ipairs(helpers) do
       pcall(vim.api.nvim_win_close, win, true)
+    end
+  end,
+})
+
+-- put the real dashboard image over its blank block after every (re)draw of the dashboard
+vim.api.nvim_create_autocmd("User", {
+  pattern = "SnacksDashboardUpdatePost",
+  callback = function()
+    local buf = vim.api.nvim_get_current_buf()
+    if vim.bo[buf].filetype ~= "snacks_dashboard" or not vim.uv.fs_stat(DASHBOARD_IMAGE) then
+      return
+    end
+    Snacks.image.placement.clean(buf)
+    for row, line in ipairs(vim.api.nvim_buf_get_lines(buf, 0, -1, false)) do
+      local col = line:find(DASHBOARD_IMAGE_MARK, 1, true)
+      if col then
+        Snacks.image.placement.new(buf, DASHBOARD_IMAGE, {
+          pos = { row, col - 1 },
+          width = 72,
+          height = DASHBOARD_IMAGE_ROWS,
+        })
+        return
+      end
     end
   end,
 })
