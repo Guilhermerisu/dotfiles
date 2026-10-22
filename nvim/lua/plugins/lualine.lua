@@ -52,23 +52,11 @@ local opts = {
           return vim.fn.reg_recording() ~= ""
         end,
       },
-      {
-        "lsp_status",
-        icon = "",
-        symbols = {
-          spinner = { "⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏" },
-          done = "✓",
-          separator = " ",
-        },
-        show_name = true,
-        ignore_lsp = { "copilot" },
-      },
-      "filetype",
     },
 
-    lualine_y = { "progress" },
+    lualine_y = {},
 
-    lualine_z = { "location" },
+    lualine_z = {},
   },
 }
 
