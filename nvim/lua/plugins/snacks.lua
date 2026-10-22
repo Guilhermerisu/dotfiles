@@ -68,8 +68,10 @@ require("snacks").setup({
           return vim.uv.fs_stat(DASHBOARD_IMAGE) ~= nil
         end,
       },
-      -- 28 lines next to the 33-row image: 2 rows of top padding centre it vertically
-      { pane = 2, section = "terminal", cmd = "fastfetch --logo none", height = 28, ttl = 0, padding = { 1, 2 } },
+      -- 28 lines next to the 33-row image: a 2-line spacer centres it vertically
+      -- (terminal sections ignore top padding)
+      { pane = 2, text = " ", padding = 1 },
+      { pane = 2, section = "terminal", cmd = "fastfetch --logo none", height = 28, ttl = 0, padding = 1 },
     },
     preset = {
       header = [[
