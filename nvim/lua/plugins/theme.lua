@@ -92,5 +92,8 @@ devicons.get_icon = function(name, ext, opts)
 end
 
 vim.cmd.colorscheme("aether")
+-- bright black (ANSI 90) is nearly the background in Ariadne; fastfetch draws its box borders and
+-- titles with it, so lift it to the theme's dark_foreground in nvim's terminals
+vim.g.terminal_color_8 = "#6f8a87"
 
 vim.api.nvim_set_hl(0, "StatusLine", { bg = "none" })

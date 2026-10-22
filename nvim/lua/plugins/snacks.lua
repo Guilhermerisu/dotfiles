@@ -6,6 +6,13 @@ local DASHBOARD_IMAGE = vim.fn.expand("~/.local/share/nvim/dashboard.webp")
 local DASHBOARD_IMAGE_ROWS = 34
 local DASHBOARD_IMAGE_MARK = "\226\160\128" -- U+2800 braille blank (LuaJIT has no \u escapes)
 
+-- inside tmux, snacks.image only learns the outer terminal from a version query that doesn't
+-- reliably come back, and then falls back to drawing images at the window's corner; tell it
+-- we're in Ghostty so it uses unicode placeholders (placed exactly, and they survive redraws)
+if vim.env.TMUX and vim.env.GHOSTTY_RESOURCES_DIR then
+  vim.env.SNACKS_GHOSTTY = "1"
+end
+
 require("snacks").setup({
   picker = {
     enabled = true,
@@ -61,7 +68,8 @@ require("snacks").setup({
           return vim.uv.fs_stat(DASHBOARD_IMAGE) ~= nil
         end,
       },
-      { pane = 2, section = "terminal", cmd = "fastfetch --logo none", height = 28, ttl = 0, padding = 1 },
+      -- 28 lines next to the 33-row image: 2 rows of top padding centre it vertically
+      { pane = 2, section = "terminal", cmd = "fastfetch --logo none", height = 28, ttl = 0, padding = { 1, 2 } },
     },
     preset = {
       header = [[
@@ -177,8 +185,13 @@ vim.api.nvim_create_autocmd("User", {
     for row, line in ipairs(vim.api.nvim_buf_get_lines(buf, 0, -1, false)) do
       local col = line:find(DASHBOARD_IMAGE_MARK, 1, true)
       if col then
+        -- overlay mode (as for images in markdown): drawn row by row over the blank block's lines,
+        -- at the marker's column, instead of as virtual lines pushed below it
         Snacks.image.placement.new(buf, DASHBOARD_IMAGE, {
+          inline = true,
+          conceal = true,
           pos = { row, col - 1 },
+          range = { row, col - 1, row + DASHBOARD_IMAGE_ROWS - 1, col - 1 + 72 },
           width = 72,
           height = DASHBOARD_IMAGE_ROWS,
         })
