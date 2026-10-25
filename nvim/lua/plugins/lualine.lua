@@ -31,7 +31,6 @@ local opts = {
     lualine_a = { "mode" },
 
     lualine_b = {
-      "branch",
       "diff",
       {
         "diagnostics",
