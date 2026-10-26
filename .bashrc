@@ -21,3 +21,10 @@ eval "$(starship init bash)"
 
 # Make an alias for invoking commands you use constantly
 # alias p='python'
+
+# Claude Code profiles: work (default `claude`) and personal (`cc`)
+alias claude='CLAUDE_CONFIG_DIR=$HOME/.claude-work claude'
+alias cc='env -u CLAUDE_CONFIG_DIR claude'
+
+# Generated for envman. Do not edit.
+[ -s "$HOME/.config/envman/load.sh" ] && source "$HOME/.config/envman/load.sh"
