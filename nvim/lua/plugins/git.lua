@@ -12,6 +12,6 @@ require("gitsigns").setup({
   },
 })
 
-vim.keymap.set("n", "<leader>gg", function()
+vim.keymap.set("n", "<leader>g", function()
   Snacks.lazygit()
 end, { desc = "Lazygit" })
