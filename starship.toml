@@ -1,25 +1,27 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
+palette = "omarchy"
+
 format = """
-[░▒▓](#a3aed2)\
-[  ](bg:#a3aed2 fg:#090c0c)\
-[](bg:#769ff0 fg:#a3aed2)\
+[░▒▓](logo_bg)\
+[  ](bg:logo_bg fg:logo_fg)\
+[](bg:directory_bg fg:logo_bg)\
 $directory\
-[](fg:#769ff0 bg:#394260)\
+[](fg:directory_bg bg:git_bg)\
 $git_branch\
 $git_status\
-[](fg:#394260 bg:#212736)\
+[](fg:git_bg bg:runtime_bg)\
 $nodejs\
 $rust\
 $golang\
 $php\
-[](fg:#212736 bg:#1d2230)\
+[](fg:runtime_bg bg:time_bg)\
 $time\
-[ ](fg:#1d2230)\
+[ ](fg:time_bg)\
 \n$character"""
 
 [directory]
-style = "fg:#e3e5e5 bg:#769ff0"
+style = "fg:directory_fg bg:directory_bg"
 format = "[ $path ]($style)"
 truncation_length = 3
 truncation_symbol = "…/"
@@ -32,35 +34,47 @@ truncation_symbol = "…/"
 
 [git_branch]
 symbol = ""
-style = "bg:#394260"
-format = '[[ $symbol $branch ](fg:#769ff0 bg:#394260)]($style)'
+style = "bg:git_bg"
+format = '[[ $symbol $branch ](fg:git_fg bg:git_bg)]($style)'
 
 [git_status]
-style = "bg:#394260"
-format = '[[($all_status$ahead_behind )](fg:#769ff0 bg:#394260)]($style)'
+style = "bg:git_bg"
+format = '[[($all_status$ahead_behind )](fg:git_fg bg:git_bg)]($style)'
 
 [nodejs]
 symbol = ""
-style = "bg:#212736"
-format = '[[ $symbol ($version) ](fg:#769ff0 bg:#212736)]($style)'
+style = "bg:runtime_bg"
+format = '[[ $symbol ($version) ](fg:runtime_fg bg:runtime_bg)]($style)'
 
 [rust]
 symbol = ""
-style = "bg:#212736"
-format = '[[ $symbol ($version) ](fg:#769ff0 bg:#212736)]($style)'
+style = "bg:runtime_bg"
+format = '[[ $symbol ($version) ](fg:runtime_fg bg:runtime_bg)]($style)'
 
 [golang]
 symbol = ""
-style = "bg:#212736"
-format = '[[ $symbol ($version) ](fg:#769ff0 bg:#212736)]($style)'
+style = "bg:runtime_bg"
+format = '[[ $symbol ($version) ](fg:runtime_fg bg:runtime_bg)]($style)'
 
 [php]
 symbol = ""
-style = "bg:#212736"
-format = '[[ $symbol ($version) ](fg:#769ff0 bg:#212736)]($style)'
+style = "bg:runtime_bg"
+format = '[[ $symbol ($version) ](fg:runtime_fg bg:runtime_bg)]($style)'
 
 [time]
 disabled = false
 time_format = "%R" # Hour:Minute Format
-style = "bg:#1d2230"
-format = '[[  $time ](fg:#a0a9cb bg:#1d2230)]($style)'
+style = "bg:time_bg"
+format = '[[  $time ](fg:time_fg bg:time_bg)]($style)'
+
+[palettes.omarchy]
+logo_bg = "#61c8d5"
+logo_fg = "#040e0e"
+directory_bg = "#40cfaf"
+directory_fg = "#040e0e"
+git_bg = "#475352"
+git_fg = "#d6e6e3"
+runtime_bg = "#2e3939"
+runtime_fg = "#d6e6e3"
+time_bg = "#263130"
+time_fg = "#d6e6e3"
