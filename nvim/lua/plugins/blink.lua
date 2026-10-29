@@ -24,12 +24,8 @@ require("blink.cmp").setup({
   },
 
   completion = {
-    menu = {
-      border = "rounded",
-    },
     documentation = {
       auto_show = true,
-      window = { border = "rounded" },
     },
   },
 

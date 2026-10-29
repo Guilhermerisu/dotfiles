@@ -1,5 +1,4 @@
-vim.pack.add({
-  { src = "https://github.com/mbbill/undotree" },
-})
+-- built into Neovim 0.12 as an optional package; :Undotree toggles it
+vim.cmd.packadd("nvim.undotree")
 
-vim.keymap.set("n", "<leader>u", vim.cmd.UndotreeToggle, { desc = "Toggle Undotree" })
+vim.keymap.set("n", "<leader>u", vim.cmd.Undotree, { desc = "Toggle Undotree" })

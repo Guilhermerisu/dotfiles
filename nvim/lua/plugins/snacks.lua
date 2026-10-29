@@ -150,6 +150,10 @@ vim.keymap.set({ "n", "x" }, "<leader>fw", function()
   Snacks.picker.grep_word()
 end, { desc = "Grep Word / Selection" })
 
+vim.keymap.set("n", "<leader>fk", function()
+  Snacks.picker.keymaps()
+end, { desc = "Keymaps" })
+
 -- :q on the last file window quits nvim, instead of leaving the explorer (and other
 -- helper windows like help, quickfix, undotree or Trouble) behind
 vim.api.nvim_create_autocmd("QuitPre", {

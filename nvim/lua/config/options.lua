@@ -17,6 +17,12 @@ opt.clipboard = "unnamedplus"
 
 opt.undofile = true
 
+opt.updatetime = 250 -- faster CursorHold (gitsigns, LSP highlights)
+opt.confirm = true -- ask instead of failing on :q with unsaved changes
+
+-- rounded border on every float that doesn't set its own (LSP hover, signature help, completion)
+opt.winborder = "rounded"
+
 opt.showmode = false
 opt.cmdheight = 0
 

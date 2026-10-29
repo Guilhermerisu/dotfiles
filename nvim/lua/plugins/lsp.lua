@@ -16,17 +16,10 @@ require("mason").setup({
 })
 
 --------------------------------------------------
--- blink completion capabilities
---------------------------------------------------
-
-local capabilities = require("blink.cmp").get_lsp_capabilities()
-
---------------------------------------------------
 -- Lua
 --------------------------------------------------
 
 vim.lsp.config("lua_ls", {
-  capabilities = capabilities,
   -- inside this config, load the nvim runtime and plugins so globals like Snacks/MiniIcons resolve
   on_init = function(client)
     local root = client.workspace_folders and client.workspace_folders[1].name
@@ -53,7 +46,6 @@ vim.lsp.config("lua_ls", {
 --------------------------------------------------
 
 vim.lsp.config("vtsls", {
-  capabilities = capabilities,
   settings = {
     typescript = {
       inlayHints = {
@@ -66,20 +58,15 @@ vim.lsp.config("vtsls", {
   },
 })
 
-vim.lsp.config("eslint", {
-  capabilities = capabilities,
-})
+vim.lsp.config("eslint", {})
 
-vim.lsp.config("tailwindcss", {
-  capabilities = capabilities,
-})
+vim.lsp.config("tailwindcss", {})
 
 --------------------------------------------------
 -- Python
 --------------------------------------------------
 
 vim.lsp.config("pyright", {
-  capabilities = capabilities,
   settings = {
     python = {
       analysis = {
@@ -128,10 +115,13 @@ vim.lsp.enable({
 --------------------------------------------------
 
 -- Neovim already maps K (hover), grr (references), grn (rename), gra (code action),
--- gri (implementation), grt (type definition) and gO (symbols); only gd is added here
+-- gri (implementation), grt (type definition) and gO (symbols); only gd is added here, through the
+-- picker so several matches (C# partials, TS overloads) get a preview list
 vim.api.nvim_create_autocmd("LspAttach", {
   callback = function(event)
-    vim.keymap.set("n", "gd", vim.lsp.buf.definition, { buffer = event.buf, desc = "Go to definition" })
+    vim.keymap.set("n", "gd", function()
+      Snacks.picker.lsp_definitions()
+    end, { buffer = event.buf, desc = "Go to definition" })
 
     local client = vim.lsp.get_client_by_id(event.data.client_id)
     if client and client:supports_method("textDocument/inlayHint") then
