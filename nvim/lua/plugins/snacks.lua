@@ -175,29 +175,38 @@ vim.api.nvim_create_autocmd("QuitPre", {
   end,
 })
 
--- put the real dashboard image over its blank block after every (re)draw of the dashboard
+local function place_dashboard_image(buf)
+  Snacks.image.placement.clean(buf)
+  for row, line in ipairs(vim.api.nvim_buf_get_lines(buf, 0, -1, false)) do
+    local col = line:find(DASHBOARD_IMAGE_MARK, 1, true)
+    if col then
+      -- overlay mode (as for images in markdown): drawn row by row over the blank block's lines,
+      -- at the marker's column, instead of as virtual lines pushed below it
+      Snacks.image.placement.new(buf, DASHBOARD_IMAGE, {
+        inline = true,
+        conceal = true,
+        pos = { row, col - 1 },
+        range = { row, col - 1, row + DASHBOARD_IMAGE_ROWS - 1, col - 1 + 72 },
+        width = 72,
+        height = DASHBOARD_IMAGE_ROWS,
+      })
+      return
+    end
+  end
+end
+
+-- put the real dashboard image over its blank block after every (re)draw of the dashboard. A redraw
+-- rewrites the buffer and pushes the old image to its end, and it also happens on resize (opening the
+-- explorer) while another window is focused, so find the dashboard's buffer instead of using the current one
 vim.api.nvim_create_autocmd("User", {
   pattern = "SnacksDashboardUpdatePost",
   callback = function()
-    local buf = vim.api.nvim_get_current_buf()
-    if vim.bo[buf].filetype ~= "snacks_dashboard" or not vim.uv.fs_stat(DASHBOARD_IMAGE) then
+    if not vim.uv.fs_stat(DASHBOARD_IMAGE) then
       return
     end
-    Snacks.image.placement.clean(buf)
-    for row, line in ipairs(vim.api.nvim_buf_get_lines(buf, 0, -1, false)) do
-      local col = line:find(DASHBOARD_IMAGE_MARK, 1, true)
-      if col then
-        -- overlay mode (as for images in markdown): drawn row by row over the blank block's lines,
-        -- at the marker's column, instead of as virtual lines pushed below it
-        Snacks.image.placement.new(buf, DASHBOARD_IMAGE, {
-          inline = true,
-          conceal = true,
-          pos = { row, col - 1 },
-          range = { row, col - 1, row + DASHBOARD_IMAGE_ROWS - 1, col - 1 + 72 },
-          width = 72,
-          height = DASHBOARD_IMAGE_ROWS,
-        })
-        return
+    for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+      if vim.api.nvim_buf_is_loaded(buf) and vim.bo[buf].filetype == "snacks_dashboard" then
+        place_dashboard_image(buf)
       end
     end
   end,
