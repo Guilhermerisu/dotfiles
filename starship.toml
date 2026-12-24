@@ -15,9 +15,7 @@ $nodejs\
 $rust\
 $golang\
 $php\
-[](fg:runtime_bg bg:time_bg)\
-$time\
-[ ](fg:time_bg)\
+[ ](fg:runtime_bg)\
 \n$character"""
 
 [directory]
@@ -60,12 +58,6 @@ format = '[[ $symbol ($version) ](fg:runtime_fg bg:runtime_bg)]($style)'
 symbol = ""
 style = "bg:runtime_bg"
 format = '[[ $symbol ($version) ](fg:runtime_fg bg:runtime_bg)]($style)'
-
-[time]
-disabled = false
-time_format = "%R" # Hour:Minute Format
-style = "bg:time_bg"
-format = '[[  $time ](fg:time_fg bg:time_bg)]($style)'
 
 [palettes.omarchy]
 logo_bg = "#61c8d5"
