@@ -35,6 +35,3 @@ hl.unbind("SUPER + ALT + SLASH")
 
 -- Waguri, the assistant chat (guilhermerisu.waguri plugin)
 o.bind("SUPER + SLASH", "Waguri", "omarchy-shell shell toggle guilhermerisu.waguri '{}'")
-
--- Dashboard app (guilhermerisu.dashboard plugin): moved off SUPER+SLASH when Waguri took it
-o.bind("SUPER + ALT + SLASH", "Dashboard", "omarchy-shell shell toggle guilhermerisu.dashboard '{}'")
