@@ -25,6 +25,7 @@ opt.winborder = "rounded"
 
 opt.showmode = false
 opt.cmdheight = 0
+opt.showtabline = 0 -- no tab bar (leetcode.nvim opens each problem in a new tab)
 
 local icons = {
   [vim.diagnostic.severity.ERROR] = " ",
