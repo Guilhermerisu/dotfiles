@@ -1,7 +1,6 @@
 {
   "bar": {
     "centerAnchor": "omarchy.clock",
-    "id": "guilhermerisu.island",
     "layout": {
       "center": [
         {
@@ -9,6 +8,9 @@
           "formatAlt": "d MMMM 'W'ww yyyy",
           "id": "omarchy.clock",
           "verticalFormat": "HH\n—\nmm"
+        },
+        {
+          "id": "omarchy.elsewhen"
         },
         {
           "id": "omarchy.system-update"
@@ -36,7 +38,8 @@
     },
     "output": "DP-1",
     "position": "top",
-    "transparent": true
+    "transparent": true,
+    "id": "guilhermerisu.island"
   },
   "disabledPlugins": [
     "omarchy.notifications",
@@ -49,6 +52,9 @@
   "plugins": [
     {
       "id": "guilhermerisu.notifications"
+    },
+    {
+      "id": "guilhermerisu.dashboard"
     }
   ],
   "version": 1
