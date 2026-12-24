@@ -28,3 +28,13 @@ o.bind("SUPER + SHIFT + C", "Claude (work)", "claude-profile-focus work")
 -- SUPER+O: float the focused window with a margin around it, or tile it back (was: pop out, float & pin)
 hl.unbind("SUPER + O")
 o.bind("SUPER + O", "Toggle floating with gaps", "hypr-float-gapped")
+
+-- Remove monitor scaling up/down
+hl.unbind("SUPER + SLASH")
+hl.unbind("SUPER + ALT + SLASH")
+
+-- Waguri, the assistant chat (guilhermerisu.waguri plugin)
+o.bind("SUPER + SLASH", "Waguri", "omarchy-shell shell toggle guilhermerisu.waguri '{}'")
+
+-- Dashboard app (guilhermerisu.dashboard plugin): moved off SUPER+SLASH when Waguri took it
+o.bind("SUPER + ALT + SLASH", "Dashboard", "omarchy-shell shell toggle guilhermerisu.dashboard '{}'")
